@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium interactive dropdown menu UI recreation.">
+<title>Dropdown Menu UI Upgrade V2</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>DROPDOWN MENU<br>UI UPGRADE V2</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo">
+    <h2>BASIC DROPDOWN MENU</h2>
+    <div class="basic-menu">
+      <button class="basic-trigger" id="basic-trigger" aria-expanded="false" aria-controls="basic-dropdown">
+        <span class="compass">◉</span><b>Quick Navigation</b><span class="chevron">⌄</span>
+      </button>
+      <div class="basic-dropdown" id="basic-dropdown" hidden>
+        <button class="basic-item active" data-label="Overview"><span>⌂</span>Overview</button>
+        <button class="basic-item" data-label="My Activity"><span>◴</span>My Activity</button>
+        <button class="basic-item" data-label="Notifications"><span>♟</span>Notifications</button>
+        <button class="basic-item signout" data-label="Sign Out"><span>⇥</span>Sign Out</button>
+      </div>
+      <p class="basic-status" id="basic-status" aria-live="polite"></p>
+    </div>
+
+    <h2 class="premium-heading">PREMIUM DROPDOWN MENU</h2>
+    <section class="premium-menu" id="premium-menu">
+      <button class="premium-trigger" id="premium-trigger" aria-expanded="true" aria-controls="premium-dropdown">
+        <span class="app-icon">✣</span>
+        <span class="brand-copy"><b>Creative Studio</b><small>Your digital workspace</small></span>
+        <span class="premium-chevron">⌃</span>
+      </button>
+      <div class="premium-dropdown" id="premium-dropdown">
+        <button class="premium-item active" data-label="Dashboard" data-description="Workspace overview">
+          <span class="item-icon">⌂</span><span class="item-copy"><b>Dashboard</b><small>Workspace overview</small></span><span class="item-arrow">→</span>
+        </button>
+        <button class="premium-item" data-label="Projects" data-description="Manage your projects">
+          <span class="item-icon">▰</span><span class="item-copy"><b>Projects</b><small>Manage your projects</small></span><span class="item-arrow">→</span>
+        </button>
+        <button class="premium-item" data-label="Analytics" data-description="Track performance">
+          <span class="item-icon">⌁</span><span class="item-copy"><b>Analytics</b><small>Track performance</small></span><span class="item-arrow">→</span>
+        </button>
+        <button class="premium-item" data-label="Preferences" data-description="Customize your space">
+          <span class="item-icon">☷</span><span class="item-copy"><b>Preferences</b><small>Customize your space</small></span><span class="item-arrow">→</span>
+        </button>
+        <div class="menu-divider"></div>
+        <button class="premium-item signout" data-label="Sign Out" data-description="End your session">
+          <span class="item-icon">⏻</span><span class="item-copy"><b>Sign Out</b><small>End your session</small></span><span class="item-arrow">→</span>
+        </button>
+      </div>
+      <p class="premium-status" id="premium-status" aria-live="polite">Dashboard selected · Workspace overview</p>
+    </section>
+  </section>
+
+  <section class="code-preview" aria-label="HTML CSS and JavaScript code preview">
+    <div class="code-window">
+      <div class="window-head"><i></i><i></i><i></i><span>HTML</span></div>
+      <pre><code>&lt;div class="premium-menu"&gt;
+  &lt;button class="premium-trigger"
+    aria-expanded="true"&gt;
+    &lt;span class="app-icon"&gt;✣&lt;/span&gt;
+    &lt;span class="brand-copy"&gt;
+      &lt;b&gt;Creative Studio&lt;/b&gt;
+      &lt;small&gt;Your digital workspace&lt;/small&gt;
+    &lt;/span&gt;
+    &lt;span class="chevron"&gt;⌃&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="premium-dropdown"&gt;
+    &lt;button class="premium-item"&gt;
+      &lt;b&gt;Dashboard&lt;/b&gt;
+      &lt;small&gt;Workspace overview&lt;/small&gt;
+    &lt;/button&gt;
+    &lt;!-- More navigation items --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-head"><i></i><i></i><i></i><span>CSS</span></div>
+      <pre><code>.premium-menu {
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 30px #352b6818;
+}
+.premium-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: linear-gradient(
+    110deg, #fff, #f1edff
+  );
+  border-radius: 14px;
+}
+.premium-item:hover,
+.premium-item.active {
+  background: #f0eaff;
+  border-left: 3px solid #7256e9;
+}
+.premium-item .item-icon {
+  border-radius: 9px;
+  background: #f0f1f7;
+}</code></pre>
+    </div>
+    <div class="code-window code-js">
+      <div class="window-head"><i></i><i></i><i></i><span>JavaScript</span></div>
+      <pre><code>trigger.addEventListener("click", () =&gt; {
+  const expanded =
+    trigger.getAttribute("aria-expanded") === "true";
+  trigger.setAttribute("aria-expanded", String(!expanded));
+  dropdown.hidden = expanded;
+});
+
+items.forEach(item =&gt; {
+  item.addEventListener("click", () =&gt; {
+    items.forEach(el =&gt; el.classList.remove("active"));
+    item.classList.add("active");
+    status.textContent =
+      `${item.dataset.label} selected`;
+  });
+});</code></pre>
+    </div>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
